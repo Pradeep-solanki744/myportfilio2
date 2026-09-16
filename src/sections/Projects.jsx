@@ -44,12 +44,16 @@ export const Projects = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center gap-4">
                   <a
                     href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="p-3 rounded-full bg-surface/90 text-foreground hover:bg-primary hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0"
                   >
                     <Github className="w-5 h-5" />
                   </a>
                   <a
                     href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="p-3 rounded-full bg-surface/90 text-foreground hover:bg-primary hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0 delay-75"
                   >
                     <ArrowUpRight className="w-5 h-5" />
@@ -60,12 +64,24 @@ export const Projects = () => {
               {/* Content */}
               <div className="p-6 md:p-10 space-y-4">
                 <div className="flex items-start justify-between">
-                  <h3 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
-                  />
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <h3 className="text-xl md:text-2xl font-bold group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                  </a>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ArrowUpRight
+                      className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
+                    />
+                  </a>
                 </div>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                   {project.description}

@@ -70,8 +70,8 @@ export const PROJECTS = [
     github: "https://github.com/Pradeep-solanki744/Weather-application-using-react.js-",
   },
   {
-    title: "Library Management System",
-    description: "The Library Management System is a web-based application designed to efficiently manage library operations such as book records and user data.",
+    title: "Digital Library",
+    description: "The Digital Library is a web-based application designed to efficiently manage library operations such as book records and user data.",
     image: "/projects/project3.png",
     tags: ["React.Js", "JavaScript", "TailwindCSS", "Python", "MySQL", "FastAPI", "Database Design", "CRUD Operations", "MySQL Connector",],
     link: "https://mng1.vercel.app/",
@@ -84,6 +84,14 @@ export const PROJECTS = [
     tags: ["HTML", "Bootstrap CSS", "JavaScript"],
     link: "#",
     github: "https://github.com/Pradeep-solanki744/KFC-Food-order-project",
+  },
+  {
+    title: "E-Commerce Shopping  Website",
+    description: "Developed a responsive E-Commerce Shopping Website using HTML, TailWindCSS, JavaScript and React.js to provide a smooth and interactive online shopping experience. ",
+    image: "/projects/project5.png",
+    tags: ["HTML", "TailWindCSS", "JavaScript", "React.js"],
+    link: "https://ecomjjkdf.vercel.app/",
+    github: "https://github.com/Pradeep-solanki744/EcomeShoping",
   },
 ];
 
@@ -123,12 +131,12 @@ export const EXPERIENCES = [
     technologies: ["React", "TypeScript", "JavaScript", "Node.js", "HTML", "CSS", "Bootstrap", "Tailwind CSS", "Next.js", "MySQL", "jQuery Ajax", "Express.js"],
     current: false,
   },
-   {
+  {
     period: "2026— Present",
     role: "Self - Employed",
     company: "Freelancer",
     description: "Developed a responsive static corporate website for Nexera Infracast Private Limited using React.js, HTML, CSS, and JavaScript. ",
-    technologies: ["React.js","JavaScript", "HTML", "CSS", "Tailwind CSS"],
+    technologies: ["React.js", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
     current: true,
   },
 ];
@@ -137,8 +145,8 @@ export const CONTACT_INFO = [
   {
     icon: Mail,
     label: "Email",
-    value: "pradeepsolanki2703@gmail.com",
-    href: "mailto:pradeepsolanki2703@gmail.com",
+    value: "pradeepsolanki7895@gmail.com",
+    href: "mailto:pradeepsolanki7895@gmail.com",
   },
   {
     icon: Phone,

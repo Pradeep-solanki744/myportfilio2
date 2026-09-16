@@ -162,7 +162,7 @@ export const Hero = () => {
                 </div>
                 {/* Stats Badge */}
                 <div className="absolute -top-2 -left-2 md:-top-4 md:-left-4 glass rounded-xl px-3 py-2 md:px-4 md:py-3 animate-float animation-delay-500 scale-90 md:scale-100">
-                  <div className="text-xl md:text-2xl font-bold text-primary">2+</div>
+                  <div className="text-xl md:text-2xl font-bold text-primary">6+</div>
                   <div className="text-[10px] md:text-xs text-muted-foreground">
                     Month Exp.
                   </div>
