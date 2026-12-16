@@ -132,12 +132,20 @@ export const EXPERIENCES = [
     current: false,
   },
   {
-    period: "2026— Present",
+    period: "2026 — Present",
+    role: "Business Executive",
+    company: "ElyteSpark · Bengaluru, Karnataka",
+    description: "Working as a Business Executive, supporting business operations and contributing to client-focused growth initiatives in Bengaluru.",
+    technologies: ["Business Development", "Client Relationship", "Sales Operations", "Communication"],
+    current: true,
+  },
+  {
+    period: "2026",
     role: "Self - Employed",
     company: "Freelancer",
     description: "Developed a responsive static corporate website for Nexera Infracast Private Limited using React.js, HTML, CSS, and JavaScript. ",
     technologies: ["React.js", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
-    current: true,
+    current: false,
   },
 ];
 
