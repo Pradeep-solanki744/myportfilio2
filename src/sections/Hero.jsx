@@ -16,21 +16,14 @@ export const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Bg */}
-      <div className="absolute inset-0">
-        <img
-          src="/hero-bg.jpg"
-          alt="Hero image"
-          className="w-full h-full object-cover opacity-10"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/75 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-transparent to-background/80" />
-      </div>
-
-      <div
-        className="absolute inset-0 opacity-[0.04] pointer-events-none"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="absolute inset-0 bg-transparent">
+        <div
+          className="absolute inset-0 opacity-[0.12] pointer-events-none"
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-primary)_18%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-primary)_18%,transparent)_1px,transparent_1px)] bg-[size:72px_72px]" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/35" />
       </div>
 
       {/* Content */}
@@ -116,8 +109,8 @@ export const Hero = () => {
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
             <div className="relative w-[300px] sm:w-[360px] md:w-[420px] aspect-square mx-auto">
-              <div className="absolute inset-0 rounded-full border border-primary/20 bg-primary/5 backdrop-blur-sm shadow-[0_0_50px_rgba(32,178,166,0.12)]" />
-              <div className="absolute inset-3 rounded-full overflow-hidden border-2 border-white/10 bg-transparent backdrop-blur-[2px]">
+              <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_60px_rgba(32,178,166,0.18)]" />
+              <div className="absolute inset-3 rounded-full overflow-hidden border-4 border-background/80 bg-card">
                 <img
                   src="/profile-photo.png"
                   alt="Pradeep Solanki"
@@ -126,7 +119,7 @@ export const Hero = () => {
               </div>
 
               {/* Availability Badge */}
-              <div className="absolute left-1/2 -translate-x-1/2 -bottom-5 sm:-bottom-6 z-20 px-3 py-2 md:px-4 md:py-2.5 rounded-full bg-background/55 border border-primary/25 shadow-[0_12px_30px_rgba(0,0,0,0.18)] backdrop-blur-2xl whitespace-nowrap">
+              <div className="absolute left-1/2 -translate-x-1/2 -bottom-5 sm:-bottom-6 z-20 px-3 py-2 md:px-4 md:py-2.5 rounded-full bg-background/95 border border-primary/30 shadow-[0_12px_30px_rgba(0,0,0,0.28)] backdrop-blur-xl whitespace-nowrap">
                 <div className="flex items-center gap-2">
                   <span className="relative flex w-2 h-2 md:w-2.5 md:h-2.5">
                     <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-50" />
