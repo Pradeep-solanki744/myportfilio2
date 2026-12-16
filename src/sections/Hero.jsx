@@ -122,11 +122,14 @@ export const Hero = () => {
                 />
               </div>
 
-              {/* Floating Badge */}
-              <div className="absolute -bottom-2 -right-2 md:-bottom-4 md:-right-4 glass rounded-xl px-3 py-2 md:px-4 md:py-3 animate-float scale-90 md:scale-100">
-                <div className="flex items-center gap-2 md:gap-3">
-                  <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-xs md:text-sm font-medium">
+              {/* Availability Badge */}
+              <div className="absolute left-1/2 -translate-x-1/2 -bottom-5 sm:-bottom-6 z-20 px-3 py-2 md:px-4 md:py-2.5 rounded-full bg-background/95 border border-primary/30 shadow-[0_12px_30px_rgba(0,0,0,0.28)] backdrop-blur-xl whitespace-nowrap">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex w-2 h-2 md:w-2.5 md:h-2.5">
+                    <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-50" />
+                    <span className="relative w-full h-full rounded-full bg-green-500" />
+                  </span>
+                  <span className="text-xs md:text-sm font-medium text-foreground">
                     Open to opportunities
                   </span>
                 </div>
