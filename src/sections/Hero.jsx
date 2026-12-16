@@ -56,8 +56,8 @@ export const Hero = () => {
                 <span className="text-primary">products that work.</span>
               </h1>
               <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 animate-fade-in animation-delay-200 leading-relaxed">
-                Full-stack developer focused on building fast, accessible, and scalable
-                web experiences that solve real business problems.
+                Full-stack developer focused on building fast, accessible, and
+                scalable web experiences that solve real business problems.
               </p>
             </div>
 
@@ -115,7 +115,7 @@ export const Hero = () => {
           {/* Right Column - Profile Image */}
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
-            <div className="relative w-[260px] sm:w-[320px] md:w-[360px] aspect-square mx-auto">
+            <div className="relative w-[300px] sm:w-[360px] md:w-[420px] aspect-square mx-auto">
               <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_60px_rgba(32,178,166,0.18)]" />
               <div className="absolute inset-3 rounded-full overflow-hidden border-4 border-background/80 bg-card">
                 <img
