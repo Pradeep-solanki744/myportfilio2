@@ -1,3 +1,4 @@
+import { Linkedin } from "lucide-react";
 import { EXPERIENCES } from "../constants/data";
 
 export const Experience = () => {
@@ -78,14 +79,27 @@ export const Experience = () => {
                       {exp.role}
                     </h3>
                     {exp.companyLinkedIn ? (
-                      <a
-                        href={exp.companyLinkedIn}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block text-sm md:text-base font-semibold text-primary/80 hover:text-primary transition-colors"
-                      >
-                        {exp.company}
-                      </a>
+                      <div className="mt-3">
+                        <a
+                          href={exp.companyLinkedIn}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${exp.company} on LinkedIn`}
+                          className="inline-flex items-center gap-3 px-3 py-2 rounded-lg border border-primary/20 bg-surface/70 text-left hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+                        >
+                          <span className="w-9 h-9 shrink-0 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                            <Linkedin className="w-4 h-4" />
+                          </span>
+                          <span>
+                            <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                              LinkedIn
+                            </span>
+                            <span className="block text-sm font-semibold text-primary/90">
+                              {exp.company}
+                            </span>
+                          </span>
+                        </a>
+                      </div>
                     ) : (
                       <p className="text-sm md:text-base font-semibold text-primary/80">
                         {exp.company}
