@@ -112,13 +112,13 @@ export const Hero = () => {
           {/* Right Column - Profile Image */}
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
-            <div className="relative max-w-sm md:max-w-md mx-auto">
-              <div className="absolute -inset-6 rounded-[32px] border border-primary/10 bg-primary/5 rotate-3" />
-              <div className="relative border border-white/10 rounded-[24px] p-2 bg-card/70 backdrop-blur-xl glow-border">
+            <div className="relative max-w-xs sm:max-w-sm md:max-w-md mx-auto">
+              <div className="absolute inset-8 rounded-full bg-primary/20 blur-3xl" />
+              <div className="relative">
                 <img
-                  src="/profile-photo-removebg-preview.jpg"
+                  src="/profile-photo.png"
                   alt="Pradeep Solanki"
-                  className="w-full aspect-[4/5] object-cover rounded-2xl"
+                  className="relative w-full aspect-[4/5] object-contain object-bottom drop-shadow-[0_28px_45px_rgba(0,0,0,0.38)]"
                 />
 
                 {/* Floating Badge */}
