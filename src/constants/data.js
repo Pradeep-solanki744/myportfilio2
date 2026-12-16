@@ -195,6 +195,7 @@ export const EXPERIENCES = [
     period: "2026 — Present",
     role: "Business Executive · Marketing Department",
     company: "ElyteSpark · Bengaluru, Karnataka",
+    companyLinkedIn: "https://www.linkedin.com/company/elytespark",
     description:
       "Working in the Marketing Department at ElyteSpark, supporting marketing operations, lead generation, client communication, and business growth initiatives in Bengaluru.",
     technologies: [

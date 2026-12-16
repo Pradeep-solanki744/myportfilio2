@@ -2,7 +2,10 @@ import { EXPERIENCES } from "../constants/data";
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-20 md:py-32 relative overflow-hidden">
+    <section
+      id="experience"
+      className="py-20 md:py-32 relative overflow-hidden"
+    >
       <div
         className="absolute top-1/2 left-1/4 w-64 md:w-96
        h-64 md:h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
@@ -71,8 +74,23 @@ export const Experience = () => {
                     <span className="text-[10px] md:text-xs text-primary font-bold uppercase tracking-wider">
                       {exp.period}
                     </span>
-                    <h3 className="text-xl md:text-2xl font-bold mt-2 text-foreground">{exp.role}</h3>
-                    <p className="text-sm md:text-base font-semibold text-primary/80">{exp.company}</p>
+                    <h3 className="text-xl md:text-2xl font-bold mt-2 text-foreground">
+                      {exp.role}
+                    </h3>
+                    {exp.companyLinkedIn ? (
+                      <a
+                        href={exp.companyLinkedIn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block text-sm md:text-base font-semibold text-primary/80 hover:text-primary transition-colors"
+                      >
+                        {exp.company}
+                      </a>
+                    ) : (
+                      <p className="text-sm md:text-base font-semibold text-primary/80">
+                        {exp.company}
+                      </p>
+                    )}
                     <p className="text-sm md:text-base text-muted-foreground mt-4 leading-relaxed">
                       {exp.description}
                     </p>
