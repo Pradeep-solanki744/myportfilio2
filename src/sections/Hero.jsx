@@ -112,32 +112,32 @@ export const Hero = () => {
           {/* Right Column - Profile Image */}
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
-            <div className="relative max-w-xs sm:max-w-sm md:max-w-md mx-auto">
-              <div className="absolute inset-8 rounded-full bg-primary/20 blur-3xl" />
-              <div className="relative">
+            <div className="relative w-[280px] sm:w-[340px] md:w-[400px] aspect-square mx-auto">
+              <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_60px_rgba(32,178,166,0.18)]" />
+              <div className="absolute inset-3 rounded-full overflow-hidden border-4 border-background/80 bg-card">
                 <img
                   src="/profile-photo.png"
                   alt="Pradeep Solanki"
-                  className="relative w-full aspect-[4/5] object-contain object-bottom drop-shadow-[0_28px_45px_rgba(0,0,0,0.38)]"
+                  className="w-full h-full object-cover object-top scale-[1.08]"
                 />
+              </div>
 
-                {/* Floating Badge */}
-                <div className="absolute -bottom-2 -right-2 md:-bottom-4 md:-right-4 glass rounded-xl px-3 py-2 md:px-4 md:py-3 animate-float scale-90 md:scale-100">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-xs md:text-sm font-medium">
-                      Open to opportunities
-                    </span>
-                  </div>
+              {/* Floating Badge */}
+              <div className="absolute -bottom-2 -right-2 md:-bottom-4 md:-right-4 glass rounded-xl px-3 py-2 md:px-4 md:py-3 animate-float scale-90 md:scale-100">
+                <div className="flex items-center gap-2 md:gap-3">
+                  <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full animate-pulse" />
+                  <span className="text-xs md:text-sm font-medium">
+                    Open to opportunities
+                  </span>
                 </div>
-                {/* Stats Badge */}
-                <div className="absolute -top-2 -left-2 md:-top-4 md:-left-4 glass rounded-xl px-3 py-2 md:px-4 md:py-3 animate-float animation-delay-500 scale-90 md:scale-100">
-                  <div className="text-xl md:text-2xl font-bold text-primary">
-                    5+
-                  </div>
-                  <div className="text-[10px] md:text-xs text-muted-foreground">
-                    Projects built
-                  </div>
+              </div>
+              {/* Stats Badge */}
+              <div className="absolute -top-2 -left-2 md:-top-4 md:-left-4 glass rounded-xl px-3 py-2 md:px-4 md:py-3 animate-float animation-delay-500 scale-90 md:scale-100">
+                <div className="text-xl md:text-2xl font-bold text-primary">
+                  5+
+                </div>
+                <div className="text-[10px] md:text-xs text-muted-foreground">
+                  Projects built
                 </div>
               </div>
             </div>
