@@ -20,9 +20,10 @@ export const Hero = () => {
         <img
           src="/hero-bg.jpg"
           alt="Hero image"
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background" />
       </div>
 
       <div
@@ -38,23 +39,25 @@ export const Hero = () => {
           {/* Left Column - Text Content */}
           <div className="space-y-6 md:space-y-8 text-center lg:text-left">
             <div className="animate-fade-in flex justify-center lg:justify-start">
-              <span className="inline-flex items-center gap-2 border border-primary/25 bg-primary/5 px-4 py-2 rounded-full text-xs md:text-sm text-primary">
-                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Available for full-time & freelance work
+              <span className="inline-flex items-center gap-2 border border-primary/25 bg-background/60 backdrop-blur-md px-4 py-2 rounded-full text-xs md:text-sm text-primary">
+                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                Pradeep Solanki · Full-Stack Developer
               </span>
             </div>
 
             {/* Headline */}
             <div className="space-y-5">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-bold leading-[1.02] tracking-tight animate-fade-in animation-delay-100">
-                Building digital
+              <p className="text-sm uppercase tracking-[0.22em] text-primary font-semibold animate-fade-in animation-delay-100">
+                MERN Stack · React · Node.js
+              </p>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-bold leading-[1.04] tracking-tight animate-fade-in animation-delay-100">
+                I build digital
                 <br />
-                <span className="text-primary">products that matter.</span>
+                <span className="text-primary">products that work.</span>
               </h1>
               <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 animate-fade-in animation-delay-200 leading-relaxed">
-                I'm Pradeep Solanki, a full-stack developer creating fast,
-                accessible web experiences with React, Node.js, and modern cloud
-                tools.
+                Full-stack developer focused on building fast, accessible, and scalable
+                web experiences that solve real business problems.
               </p>
             </div>
 
@@ -112,7 +115,7 @@ export const Hero = () => {
           {/* Right Column - Profile Image */}
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
-            <div className="relative w-[280px] sm:w-[340px] md:w-[400px] aspect-square mx-auto">
+            <div className="relative w-[260px] sm:w-[320px] md:w-[360px] aspect-square mx-auto">
               <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_60px_rgba(32,178,166,0.18)]" />
               <div className="absolute inset-3 rounded-full overflow-hidden border-4 border-background/80 bg-card">
                 <img
