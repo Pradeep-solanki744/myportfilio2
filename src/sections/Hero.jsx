@@ -1,4 +1,3 @@
-import { Button } from "@/components/Button";
 import {
   ArrowRight,
   ChevronDown,
@@ -56,21 +55,21 @@ export const Hero = () => {
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-4 animate-fade-in animation-delay-300">
-              <Button size="lg" asChild>
-                <a href="#contact" className="flex items-center gap-2">
-                  Contact Me
-                  <ArrowRight className="w-5 h-5" />
-                </a>
-              </Button>
-              <AnimatedBorderButton className="w-full sm:w-auto">
-                <a
-                  href="/Pradeep_updateResume.pdf"
-                  download="Pradeep_updateResume.pdf"
-                  className="flex items-center justify-center gap-2 w-full"
-                >
-                  <Download className="w-5 h-5" />
-                  Download CV
-                </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-lg font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Contact Me
+                <ArrowRight className="w-5 h-5" />
+              </a>
+              <AnimatedBorderButton
+                as="a"
+                href="/Pradeep_updateResume.pdf"
+                download="Pradeep_updateResume.pdf"
+                className="w-full sm:w-auto"
+              >
+                <Download className="w-5 h-5" />
+                Download CV
               </AnimatedBorderButton>
             </div>
 
@@ -80,24 +79,38 @@ export const Hero = () => {
                 Follow me:{" "}
               </span>
               {[
-                { icon: Github, href: "https://github.com/Pradeep-solanki744" },
+                {
+                  icon: Github,
+                  href: "https://github.com/Pradeep-solanki744",
+                  label: "GitHub",
+                },
                 {
                   icon: Linkedin,
                   href: "https://www.linkedin.com/in/pradeep763/",
+                  label: "LinkedIn",
                 },
                 {
                   icon: Instagram,
                   href: "https://www.instagram.com/_i_am__pradeep/",
+                  label: "Instagram",
                 },
                 {
                   icon: Facebook,
                   href: "https://www.facebook.com/profile.php?id=61589694833681",
+                  label: "Facebook",
                 },
-                { icon: Twitter, href: "https://x.com/Pradeep79754411" },
+                {
+                  icon: Twitter,
+                  href: "https://x.com/Pradeep79754411",
+                  label: "X",
+                },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit my ${social.label} profile`}
                   className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
                 >
                   {<social.icon className="w-5 h-5" />}
@@ -108,12 +121,13 @@ export const Hero = () => {
           {/* Right Column - Profile Image */}
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
-            <div className="relative w-[300px] sm:w-[360px] md:w-[420px] aspect-square mx-auto">
+            <div className="relative w-[min(76vw,300px)] sm:w-[360px] md:w-[420px] aspect-square mx-auto">
               <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_60px_rgba(32,178,166,0.18)]" />
               <div className="absolute inset-3 rounded-full overflow-hidden border-4 border-background/80 bg-card">
                 <img
                   src="/profile-photo.png"
                   alt="Pradeep Solanki"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-top scale-[1.08]"
                 />
               </div>

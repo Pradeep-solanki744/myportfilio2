@@ -2,7 +2,7 @@ import { HIGHLIGHTS } from "../constants/data";
 
 export const About = () => {
   return (
-    <section id="about" className="py-20 md:py-32 relative overflow-hidden">
+    <section id="about" data-reveal className="py-16 sm:py-20 lg:py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
           {/* Left Column */}
@@ -15,7 +15,7 @@ export const About = () => {
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
               Building the future,
-              <span className="font-serif italic font-normal text-white">
+              <span className="font-serif italic font-normal text-foreground">
                 {" "}
                 one component at a time.
               </span>
@@ -47,7 +47,7 @@ export const About = () => {
             {HIGHLIGHTS.map((item, idx) => (
               <div
                 key={idx}
-                className="glass p-5 md:p-6 rounded-2xl animate-fade-in flex flex-col items-center sm:items-start text-center sm:text-left"
+                className="glass interactive-card p-5 md:p-6 rounded-2xl animate-fade-in flex flex-col items-center sm:items-start text-center sm:text-left"
                 style={{ animationDelay: `${(idx + 1) * 100}ms` }}
               >
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20">

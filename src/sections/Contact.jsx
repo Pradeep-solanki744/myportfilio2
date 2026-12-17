@@ -3,7 +3,6 @@ import {
   CheckCircle,
   AlertCircle,
   MessageCircle,
-  MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/Button";
 import { useState } from "react";
@@ -57,7 +56,7 @@ export const Contact = () => {
     }
   };
   return (
-    <section id="contact" className="py-20 md:py-32 relative overflow-hidden">
+    <section id="contact" data-reveal className="py-16 sm:py-20 lg:py-32 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full">
         <div className="absolute top-1/4 left-1/4 w-64 md:w-96 h-64 md:h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-48 md:w-64 h-48 md:h-64 bg-highlight/5 rounded-full blur-3xl" />
@@ -71,7 +70,7 @@ export const Contact = () => {
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-4 md:mb-6 animate-fade-in animation-delay-100 text-secondary-foreground leading-tight">
             Let's build{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-foreground">
               something great.
             </span>
           </h2>
@@ -82,7 +81,7 @@ export const Contact = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
-          <div className="glass p-6 md:p-10 rounded-3xl border border-primary/20 animate-fade-in animation-delay-300">
+          <div className="glass p-5 sm:p-6 md:p-10 rounded-3xl border border-primary/20 animate-fade-in animation-delay-300">
             <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-4 md:gap-6">
                 <div className="space-y-2">
@@ -101,26 +100,27 @@ export const Contact = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm md:text-base"
+                    className="w-full min-w-0 px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm md:text-base"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label
                     htmlFor="email"
-                    type="email"
                     className="block text-sm font-medium ml-1"
                   >
                     Email
                   </label>
                   <input
+                    id="email"
+                    type="email"
                     required
                     placeholder="your@email.com"
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm md:text-base"
+                    className="w-full min-w-0 px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm md:text-base"
                   />
                 </div>
               </div>
@@ -133,6 +133,7 @@ export const Contact = () => {
                   Message
                 </label>
                 <textarea
+                  id="message"
                   rows={5}
                   required
                   value={formData.message}
@@ -140,7 +141,7 @@ export const Contact = () => {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Your message..."
-                  className="w-full px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none text-sm md:text-base"
+                  className="w-full min-w-0 px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none text-sm md:text-base"
                 />
               </div>
 
@@ -203,19 +204,6 @@ export const Contact = () => {
                   </a>
                 ))}
               </div>
-            </div>
-
-            {/* Availability Card */}
-            <div className="glass rounded-3xl p-6 md:p-10 border border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
-                <span className="text-sm md:text-base font-bold uppercase tracking-wider text-green-500">Currently Available</span>
-              </div>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
-                I'm currently open to new opportunities and exciting projects.
-                Whether you need a full-time engineer or a freelance consultant,
-                let's talk about how I can help your team!
-              </p>
             </div>
           </div>
         </div>

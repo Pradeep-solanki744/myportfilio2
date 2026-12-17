@@ -4,7 +4,7 @@ import { PROJECTS } from "../constants/data";
 
 export const Projects = () => {
   return (
-    <section id="projects" className="py-20 md:py-32 relative overflow-hidden">
+    <section id="projects" data-reveal className="py-16 sm:py-20 lg:py-32 relative overflow-hidden">
       {/* Bg glows */}
       <div className="absolute top-1/4 right-0 w-64 md:w-96 h-64 md:h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 left-0 w-48 md:w-64 h-48 md:h-64 bg-highlight/5 rounded-full blur-3xl" />
@@ -16,7 +16,7 @@ export const Projects = () => {
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-4 md:mb-6 animate-fade-in animation-delay-100 text-secondary-foreground leading-tight">
             Projects that{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-foreground">
               make an impact.
             </span>
           </h2>
@@ -31,7 +31,7 @@ export const Projects = () => {
           {PROJECTS.map((project, idx) => (
             <div
               key={idx}
-              className="group glass rounded-3xl overflow-hidden animate-fade-in border border-primary/10 hover:border-primary/40 transition-all duration-500 shadow-lg hover:shadow-2xl"
+              className="group glass interactive-card rounded-3xl overflow-hidden animate-fade-in border border-primary/10 hover:border-primary/40 shadow-lg hover:shadow-2xl"
               style={{ animationDelay: `${(idx + 1) * 100}ms` }}
             >
               {/* Image */}
@@ -39,6 +39,7 @@ export const Projects = () => {
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center gap-4">
@@ -103,7 +104,12 @@ export const Projects = () => {
 
         {/* View All CTA */}
         <div className="text-center mt-12 md:mt-16 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
+          <AnimatedBorderButton
+            as="a"
+            href="https://github.com/Pradeep-solanki744"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View All Projects
             <ArrowUpRight className="w-5 h-5" />
           </AnimatedBorderButton>

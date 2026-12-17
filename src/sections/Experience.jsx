@@ -5,6 +5,7 @@ export const Experience = () => {
   return (
     <section
       id="experience"
+      data-reveal
       className="py-20 md:py-32 relative overflow-hidden"
     >
       <div
@@ -27,7 +28,7 @@ export const Experience = () => {
             text-secondary-foreground leading-tight"
           >
             Experience that{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-foreground">
               {" "}
               speaks volumes.
             </span>
@@ -70,7 +71,7 @@ export const Experience = () => {
                   }`}
                 >
                   <div
-                    className={`glass p-5 md:p-8 rounded-2xl border border-primary/20 hover:border-primary/40 transition-all duration-500`}
+                    className="glass interactive-card p-5 md:p-8 rounded-2xl border border-primary/20 hover:border-primary/40"
                   >
                     <span className="text-[10px] md:text-xs text-primary font-bold uppercase tracking-wider">
                       {exp.period}

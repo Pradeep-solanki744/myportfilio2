@@ -77,7 +77,7 @@ export const PROJECTS = [
       "Email Functionality",
       "Bootstrap CSS",
     ],
-    link: "#",
+    link: "https://github.com/Pradeep-solanki744/GYM_Website_Using_MernFullStack_Project",
     github:
       "https://github.com/Pradeep-solanki744/GYM_Website_Using_MernFullStack_Project",
   },
@@ -94,7 +94,7 @@ export const PROJECTS = [
       "Material UI",
       "OpenWeatherAPI",
     ],
-    link: "#",
+    link: "https://github.com/Pradeep-solanki744/Weather-application-using-react.js-",
     github:
       "https://github.com/Pradeep-solanki744/Weather-application-using-react.js-",
   },
@@ -123,7 +123,7 @@ export const PROJECTS = [
       "Developed a responsive KFC Food Ordering Website Clone using HTML, Bootstrap, and JavaScript to provide a smooth and interactive online food ordering experience. ",
     image: "/projects/project4.png",
     tags: ["HTML", "Bootstrap CSS", "JavaScript"],
-    link: "#",
+    link: "https://github.com/Pradeep-solanki744/KFC-Food-order-project",
     github: "https://github.com/Pradeep-solanki744/KFC-Food-order-project",
   },
   {
@@ -139,34 +139,38 @@ export const PROJECTS = [
 
 export const EDUCATION = [
   {
-    degree: "B.Tech Computer Science Engineering",
-    institution: "SANSKRITI UNIVERSITY",
-    duration: "2022 - 2025",
+    degree: "B.Tech in Computer Science Engineering",
+    institution: "Sanskriti University",
+    passingYear: "2025",
     description:
       "Focused on software development, data structures, algorithms, database management, and modern web technologies.",
   },
   {
     degree: "Computer Science & Engineering",
-    institution: "P K POLYTECHNIC",
-    duration: "2020 - 2022",
+    institution: "P K Polytechnic",
+    passingYear: "2022",
     description:
       "Focused on software development, data structures, algorithms, database management, and modern web technologies.",
   },
   {
     degree: "Intermediate (UP BOARD)",
-    institution: "CH RAJVEER SINGH MIC ANORA MATHURA",
-    duration: "2019 - 2020",
+    institution: "Ch Rajveer Singh MIC Anora, Mathura",
+    passingYear: "2020",
     description:
       "Built a strong academic foundation in Mathematics, Physics, and Chemistry.",
   },
   {
     degree: "High School (UP BOARD)",
-    institution: "BABA H SINGH H S S JARELIYA RAYA MATHURA",
-    duration: "2017 - 2018",
+    institution: "Baba H Singh HSS Jareliya Raya, Mathura",
+    passingYear: "2018",
     description:
       "Built a strong academic foundation in Mathematics and Science.",
   },
 ];
+
+export const CERTIFICATIONS = [];
+
+export const TESTIMONIALS = [];
 
 export const EXPERIENCES = [
   {
@@ -234,7 +238,7 @@ export const CONTACT_INFO = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Noida Sector 62, UP",
+    value: "Bengaluru, Karnataka",
     href: "https://maps.app.goo.gl/wmiuXw2ekPjZdLAz5",
   },
 ];

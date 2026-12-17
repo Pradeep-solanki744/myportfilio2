@@ -1,9 +1,9 @@
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
+import { Github, Linkedin, Twitter } from "lucide-react";
 
 const socialLinks = [
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter" },
+  { icon: Github, href: "https://github.com/Pradeep-solanki744", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/pradeep763/", label: "LinkedIn" },
+  { icon: Twitter, href: "https://x.com/Pradeep79754411", label: "Twitter" },
 ];
 
 const footerLinks = [
@@ -22,7 +22,7 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
-            <a href="#" className="text-xl font-bold tracking-tight">
+            <a href="#top" className="text-xl font-bold tracking-tight">
               Pradeep Solanki<span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground mt-2">
