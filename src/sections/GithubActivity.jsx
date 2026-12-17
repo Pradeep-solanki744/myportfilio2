@@ -16,7 +16,58 @@ import {
 const GITHUB_USERNAME = "Pradeep-solanki744";
 const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 const CONTRIBUTION_API_URL = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`;
-const initialResource = { status: "loading", data: null, error: "" };
+const GITHUB_CACHE_KEY = "portfolio-github-data";
+const AUTO_REFRESH_INTERVAL = 60 * 60 * 1000;
+const RESOURCE_KEYS = ["profile", "repos", "contributions", "activity"];
+const initialResource = {
+  status: "loading",
+  data: null,
+  error: "",
+  isStale: false,
+};
+
+const readGithubCache = () => {
+  try {
+    const cache = JSON.parse(
+      window.localStorage.getItem(GITHUB_CACHE_KEY) || "null",
+    );
+    if (
+      Number.isFinite(cache?.updatedAt) &&
+      RESOURCE_KEYS.every((key) => cache.data?.[key] != null)
+    ) {
+      return cache;
+    }
+  } catch (error) {
+    console.warn("Could not read cached GitHub data.", error);
+  }
+  return null;
+};
+
+const writeGithubCache = (data) => {
+  try {
+    window.localStorage.setItem(
+      GITHUB_CACHE_KEY,
+      JSON.stringify({ updatedAt: Date.now(), data }),
+    );
+  } catch (error) {
+    console.warn("Could not save GitHub data to local cache.", error);
+  }
+};
+
+const createInitialGithubData = (cache) =>
+  Object.fromEntries(
+    RESOURCE_KEYS.map((key) => [
+      key,
+      cache
+        ? {
+            status: "success",
+            data: cache.data[key],
+            error: "",
+            isStale: false,
+          }
+        : initialResource,
+    ]),
+  );
 
 const eventIcons = {
   PushEvent: GitCommitHorizontal,
@@ -203,53 +254,72 @@ const ResourceMessage = ({ resource, loadingText, errorText }) => {
 };
 
 export const GithubActivity = () => {
+  const [cacheSnapshot] = useState(readGithubCache);
   const [githubData, setGithubData] = useState({
-    profile: initialResource,
-    repos: initialResource,
-    contributions: initialResource,
-    activity: initialResource,
+    ...createInitialGithubData(cacheSnapshot),
   });
   const [retryCount, setRetryCount] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState(null);
+  const [lastUpdated, setLastUpdated] = useState(
+    cacheSnapshot ? new Date(cacheSnapshot.updatedAt) : null,
+  );
 
   useEffect(() => {
+    if (
+      retryCount === 0 &&
+      cacheSnapshot &&
+      Date.now() - cacheSnapshot.updatedAt < AUTO_REFRESH_INTERVAL
+    ) {
+      return undefined;
+    }
+
     const controller = new AbortController();
     const signal = controller.signal;
     const requests = [
-      ["profile", `https://api.github.com/users/${GITHUB_USERNAME}`],
-      [
-        "repos",
-        `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&direction=desc&per_page=100&type=owner`,
-      ],
-      [
-        "activity",
-        `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=6`,
-      ],
+      ["github", "/api/github"],
       ["contributions", CONTRIBUTION_API_URL],
     ];
 
     const fetchResource = async ([key, url]) => {
       try {
         const response = await fetch(url, { signal });
+        const data = await response.json().catch(() => null);
         if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}.`);
+          const rateLimitExceeded =
+            response.status === 403 &&
+            response.headers.get("x-ratelimit-remaining") === "0";
+          const resetTime = Number(
+            response.headers.get("x-ratelimit-reset"),
+          );
+          const resetMessage =
+            rateLimitExceeded && Number.isFinite(resetTime)
+              ? ` Try again after ${new Date(resetTime * 1000).toLocaleTimeString()}.`
+              : "";
+          throw new Error(
+            data?.error ||
+              (rateLimitExceeded
+                ? `GitHub's public API rate limit is exhausted.${resetMessage}`
+                : `Request failed with status ${response.status}.`),
+          );
         }
 
-        const data = await response.json();
-        if (key === "repos" && !Array.isArray(data)) {
-          throw new Error("GitHub returned an unexpected repositories response.");
-        }
-        if (key === "activity" && !Array.isArray(data)) {
-          throw new Error("GitHub returned an unexpected activity response.");
-        }
-        if (key === "contributions" && !Array.isArray(data.contributions)) {
+        if (
+          key === "contributions" &&
+          !Array.isArray(data?.contributions)
+        ) {
           throw new Error("Contribution data had an unexpected format.");
         }
 
-        let normalizedData = data;
-        if (key === "repos") {
-          const ownRepos = data.filter((repo) => !repo.fork);
+        if (key === "github") {
+          if (
+            !data?.profile ||
+            !Array.isArray(data.repositories) ||
+            !Array.isArray(data.activity)
+          ) {
+            throw new Error("GitHub returned an unexpected activity response.");
+          }
+
+          const ownRepos = data.repositories.filter((repo) => !repo.fork);
           const languageCounts = ownRepos.reduce((counts, repo) => {
             if (repo.language) {
               counts[repo.language] = (counts[repo.language] || 0) + 1;
@@ -257,7 +327,7 @@ export const GithubActivity = () => {
             return counts;
           }, {});
 
-          normalizedData = {
+          const normalizedRepos = {
             latest: ownRepos.slice(0, 6),
             languages: Object.entries(languageCounts).sort(
               ([, countA], [, countB]) => countB - countA,
@@ -267,44 +337,120 @@ export const GithubActivity = () => {
               0,
             ),
           };
+
+          const successResource = (resourceData) => ({
+            status: "success",
+            data: resourceData,
+            error: "",
+            isStale: false,
+          });
+          return {
+            key,
+            resources: {
+              profile: successResource(data.profile),
+              repos: successResource(normalizedRepos),
+              activity: successResource(data.activity),
+            },
+          };
         }
 
-        if (!signal.aborted) {
-          setGithubData((current) => ({
-            ...current,
-            [key]: { status: "success", data: normalizedData, error: "" },
-          }));
-        }
+        return {
+          key,
+          resource: {
+            status: "success",
+            data,
+            error: "",
+            isStale: false,
+          },
+        };
       } catch (error) {
-        if (error.name === "AbortError") return;
-        if (!signal.aborted) {
-          setGithubData((current) => ({
-            ...current,
-            [key]: {
-              status: "error",
-              data: null,
-              error: error.message || "Unable to load GitHub data.",
+        if (error.name === "AbortError") return null;
+        const failedResource = {
+          status: "error",
+          data: null,
+          error: error.message || "Unable to load GitHub data.",
+          isStale: false,
+        };
+        if (key === "github") {
+          return {
+            key,
+            resources: {
+              profile: failedResource,
+              repos: failedResource,
+              activity: failedResource,
             },
-          }));
+          };
         }
+        return {
+          key,
+          resource: failedResource,
+        };
       }
     };
 
-    Promise.all(requests.map(fetchResource)).then(() => {
-      if (!signal.aborted) {
+    Promise.all(requests.map(fetchResource)).then((results) => {
+      if (signal.aborted) return;
+
+      const resourceResults = results
+        .filter(Boolean)
+        .flatMap(({ key, resource, resources }) =>
+          resources
+            ? Object.entries(resources).map(([resourceKey, value]) => ({
+                key: resourceKey,
+                resource: value,
+              }))
+            : [{ key, resource }],
+        );
+      const savedCache = readGithubCache();
+      const nextData = Object.fromEntries(
+        resourceResults.map(({ key, resource }) => {
+            if (resource.status === "success") return [key, resource];
+            const cachedData = savedCache?.data?.[key];
+            if (cachedData != null) {
+              return [
+                key,
+                {
+                  status: "success",
+                  data: cachedData,
+                  error: resource.error,
+                  isStale: true,
+                },
+              ];
+            }
+            return [key, resource];
+          }),
+      );
+      setGithubData(nextData);
+
+      const allResourcesLoaded =
+        resourceResults.length === RESOURCE_KEYS.length &&
+        resourceResults.every(
+          ({ resource }) => resource.status === "success",
+      );
+      if (allResourcesLoaded) {
+        writeGithubCache(
+          Object.fromEntries(
+            Object.entries(nextData).map(([key, resource]) => [
+              key,
+              resource.data,
+            ]),
+          ),
+        );
         setLastUpdated(new Date());
-        setIsRefreshing(false);
+      } else if (savedCache) {
+        setLastUpdated(new Date(savedCache.updatedAt));
       }
+      setIsRefreshing(false);
     });
 
     return () => controller.abort();
-  }, [retryCount]);
+  }, [retryCount, cacheSnapshot]);
 
   useEffect(() => {
     const refreshInterval = window.setInterval(() => {
       setIsRefreshing(true);
       setRetryCount((count) => count + 1);
-    }, 15 * 60 * 1000);
+    }, AUTO_REFRESH_INTERVAL);
 
     return () => window.clearInterval(refreshInterval);
   }, []);
@@ -317,6 +463,12 @@ export const GithubActivity = () => {
   const isInitialLoading = Object.values(githubData).some(
     (resource) => resource.status === "loading",
   );
+  const hasStaleData = Object.values(githubData).some(
+    (resource) => resource.isStale,
+  );
+  const staleDataError = Object.values(githubData).find(
+    (resource) => resource.isStale,
+  )?.error;
   const stats = [
     {
       label: "Repositories",
@@ -396,6 +548,16 @@ export const GithubActivity = () => {
             </button>
           </div>
         </div>
+
+        {hasStaleData && (
+          <p
+            role="status"
+            className="mb-6 rounded-xl border border-highlight/25 bg-highlight/10 px-4 py-3 text-sm text-muted-foreground"
+          >
+            Showing saved GitHub data because the latest refresh failed.
+            {staleDataError ? ` ${staleDataError}` : ""}
+          </p>
+        )}
 
         <div className="space-y-6">
           <article className="glass github-panel flex flex-col gap-5 rounded-3xl border border-primary/15 p-5 sm:flex-row sm:items-center sm:p-7">
@@ -598,7 +760,10 @@ export const GithubActivity = () => {
               {activity.status === "error" && (
                 <button
                   type="button"
-                  onClick={() => setRetryCount((count) => count + 1)}
+                  onClick={() => {
+                    setIsRefreshing(true);
+                    setRetryCount((count) => count + 1);
+                  }}
                   className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:border-primary/40 hover:text-primary"
                 >
                   Retry
@@ -661,8 +826,8 @@ export const GithubActivity = () => {
             ? `Updated ${lastUpdated.toLocaleTimeString([], {
                 hour: "2-digit",
                 minute: "2-digit",
-              })} · refreshes every 15 minutes`
-            : "GitHub data refreshes automatically every 15 minutes"}
+              })} · refreshes hourly`
+            : "GitHub data refreshes automatically every hour"}
         </p>
       </div>
     </section>
