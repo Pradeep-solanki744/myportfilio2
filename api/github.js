@@ -1,7 +1,7 @@
 const GITHUB_USERNAME = "Pradeep-solanki744";
-const CACHE_DURATION = 15 * 60 * 1000;
+const CACHE_DURATION = 60 * 60 * 1000;
 const RESPONSE_CACHE_CONTROL =
-  "public, s-maxage=900, stale-while-revalidate=3600";
+  "public, s-maxage=3600, stale-while-revalidate=86400";
 
 let cachedGithubData;
 let cachedUntil = 0;
@@ -15,11 +15,13 @@ const sendJson = (res, statusCode, payload, headers = {}) => {
   res.end(JSON.stringify(payload));
 };
 
-const readGitHubJson = async (response) => {
+const readGitHubJson = async (response, hasToken) => {
   if (!response.ok) {
     const message =
       response.status === 403
-        ? "GitHub rejected the request. Check GITHUB_TOKEN permissions or API rate limits."
+        ? hasToken
+          ? "GitHub rejected the request. Check GITHUB_TOKEN permissions or API rate limits."
+          : "GitHub's unauthenticated API quota is exhausted. Set GITHUB_TOKEN in the server environment for a higher limit."
         : `GitHub API request failed with status ${response.status}.`;
     throw new Error(message);
   }
@@ -41,18 +43,6 @@ export async function handleGithubRequest(
     );
   }
 
-  if (!token) {
-    return sendJson(
-      res,
-      503,
-      {
-        error:
-          "GitHub API token is not configured. Set GITHUB_TOKEN in the server environment.",
-      },
-      { "Cache-Control": "no-store" },
-    );
-  }
-
   if (cachedGithubData && Date.now() < cachedUntil) {
     return sendJson(res, 200, cachedGithubData, {
       "Cache-Control": RESPONSE_CACHE_CONTROL,
@@ -63,10 +53,10 @@ export async function handleGithubRequest(
   const timeout = setTimeout(() => controller.abort(), 10000);
   const headers = {
     Accept: "application/vnd.github+json",
-    Authorization: `Bearer ${token}`,
     "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "portfolio-github-activity",
   };
+  if (token) headers.Authorization = `Bearer ${token}`;
 
   try {
     const [profileResponse, repositoriesResponse, activityResponse] =
@@ -86,9 +76,9 @@ export async function handleGithubRequest(
       ]);
 
     const [profile, repositories, activity] = await Promise.all([
-      readGitHubJson(profileResponse),
-      readGitHubJson(repositoriesResponse),
-      readGitHubJson(activityResponse),
+        readGitHubJson(profileResponse, Boolean(token)),
+        readGitHubJson(repositoriesResponse, Boolean(token)),
+        readGitHubJson(activityResponse, Boolean(token)),
     ]);
 
     if (!Array.isArray(repositories) || !Array.isArray(activity)) {
