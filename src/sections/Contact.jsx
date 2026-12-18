@@ -1,8 +1,9 @@
 import {
-  Send,
+  ArrowUpRight,
   CheckCircle,
   AlertCircle,
   MessageCircle,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/Button";
 import { useState } from "react";
@@ -22,6 +23,7 @@ export const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    handleSend("direct");
   };
 
   const handleSend = async (method) => {
@@ -35,7 +37,7 @@ export const Contact = () => {
     try {
       if (method === "direct") {
         // Trigger WhatsApp
-        window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+        window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank", "noopener,noreferrer");
         
         setSubmitStatus({
           type: "success",
@@ -56,155 +58,154 @@ export const Contact = () => {
     }
   };
   return (
-    <section id="contact" data-reveal className="py-16 sm:py-20 lg:py-32 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-1/4 left-1/4 w-64 md:w-96 h-64 md:h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-48 md:w-64 h-48 md:h-64 bg-highlight/5 rounded-full blur-3xl" />
-      </div>
+    <section id="contact" data-reveal className="relative overflow-hidden py-20 sm:py-24 lg:py-32">
+      <div className="pointer-events-none absolute -right-32 top-1/4 h-96 w-96 rounded-full bg-primary/10 blur-[130px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-highlight/5 blur-[110px]" aria-hidden="true" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <span className="text-secondary-foreground text-xs omd:text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Get In Touch
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-4 md:mb-6 animate-fade-in animation-delay-100 text-secondary-foreground leading-tight">
-            Let's build{" "}
-            <span className="font-serif italic font-normal text-foreground">
-              something great.
+      <div className="container relative z-10 mx-auto px-4 md:px-6">
+        <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <Sparkles className="h-3.5 w-3.5" />
+              Get in touch
             </span>
-          </h2>
-          <p className="text-sm md:text-base text-muted-foreground animate-fade-in animation-delay-200 max-w-2xl mx-auto">
-            Have a project in mind? I'd love to hear about it. Send me a message
-            and let's discuss how we can work together.
-          </p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              Have an idea?
+              <span className="font-serif font-normal italic text-primary"> Let’s make it real.</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+              Tell me a little about what you’re building, the challenge you’re solving, or the opportunity you have in mind. I’ll get back to you as soon as I can.
+            </p>
+          </div>
+          <div className="hidden items-center gap-3 rounded-2xl border border-border/70 bg-card/60 px-4 py-3 lg:flex">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute h-full w-full animate-ping rounded-full bg-green-500 opacity-50" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-green-500" />
+            </span>
+            <span className="text-sm font-medium text-foreground">Open to new conversations</span>
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
-          <div className="glass p-5 sm:p-6 md:p-10 rounded-3xl border border-primary/20 animate-fade-in animation-delay-300">
-            <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit}>
-              <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium ml-1"
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+          <aside className="flex flex-col justify-between rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card/80 to-card p-6 sm:p-8 lg:p-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Contact details</p>
+              <h3 className="mt-3 text-2xl font-bold text-foreground sm:text-3xl">Let’s start a conversation.</h3>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">Prefer email or a quick call? Reach out directly using any of the options below.</p>
+              <div className="mt-8 space-y-3">
+                {CONTACT_INFO.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.label === "Location" ? "_blank" : undefined}
+                    rel={item.label === "Location" ? "noopener noreferrer" : undefined}
+                    className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border/60 bg-background/40 p-4 transition-colors hover:border-primary/30 hover:bg-background/70"
                   >
-                    Name
-                  </label>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+                      <item.icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-medium text-muted-foreground">{item.label}</span>
+                      <span className="mt-1 block truncate text-sm font-semibold text-foreground sm:text-base">{item.value}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <p className="mt-8 border-t border-border/60 pt-5 text-xs leading-5 text-muted-foreground">
+              Based in Bengaluru, Karnataka <span className="mx-1 text-primary">·</span> Available for remote collaboration
+            </p>
+          </aside>
+
+          <div className="glass rounded-3xl border border-border/70 p-5 sm:p-7 md:p-9">
+            <div className="mb-7 flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Send a message</p>
+                <h3 className="mt-2 text-xl font-bold text-foreground sm:text-2xl">What can I help with?</h3>
+              </div>
+              <span className="hidden h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary sm:flex">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+            </div>
+
+            <form className="space-y-5" onSubmit={handleSubmit}>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-foreground">Your name</label>
                   <input
                     id="name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     required
-                    placeholder="Your name..."
+                    placeholder="e.g. Alex Morgan"
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full min-w-0 px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm md:text-base"
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full min-w-0 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium ml-1"
-                  >
-                    Email
-                  </label>
+                  <label htmlFor="email" className="block text-sm font-medium text-foreground">Email address</label>
                   <input
                     id="email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     required
-                    placeholder="your@email.com"
+                    placeholder="you@example.com"
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full min-w-0 px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm md:text-base"
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full min-w-0 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium ml-1"
-                >
-                  Message
-                </label>
+                <label htmlFor="message" className="block text-sm font-medium text-foreground">Your message</label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={5}
                   required
                   value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  placeholder="Your message..."
-                  className="w-full min-w-0 px-4 py-3 bg-surface/50 rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none text-sm md:text-base"
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="A few details about your project or question..."
+                  className="w-full min-w-0 resize-y rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
 
-              <div className="flex justify-center md:justify-start pt-2">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                 <Button
-                  type="button"
+                  type="submit"
                   size="lg"
-                  className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8"
-                  onClick={() => handleSend("direct")}
-                  disabled={isLoading || !formData.name || !formData.message}
+                  className="w-full bg-primary px-7 font-semibold text-primary-foreground hover:bg-primary/90 sm:w-auto"
+                  disabled={isLoading || !formData.name || !formData.email || !formData.message}
                 >
-                  <MessageCircle className="w-5 h-5 mr-2" />
-                  Send Message via WhatsApp
+                  <MessageCircle className="h-5 w-5" />
+                  Continue in WhatsApp
                 </Button>
+                <span className="text-center text-xs text-muted-foreground sm:text-left">Your message opens in WhatsApp for you to send.</span>
               </div>
 
               {submitStatus.type && (
                 <div
-                  className={`flex items-center gap-3
-                     p-3 md:p-4 rounded-xl ${
-                       submitStatus.type === "success"
-                         ? "bg-green-500/10 border border-green-500/20 text-green-400"
-                         : "bg-red-500/10 border border-red-500/20 text-red-400"
-                     }`}
+                  role="status"
+                  className={`flex items-center gap-3 rounded-xl border p-3 text-sm ${
+                    submitStatus.type === "success"
+                      ? "border-green-500/20 bg-green-500/10 text-green-600 dark:text-green-400"
+                      : "border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400"
+                  }`}
                 >
                   {submitStatus.type === "success" ? (
-                    <CheckCircle className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" />
+                    <CheckCircle className="h-5 w-5 shrink-0" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" />
+                    <AlertCircle className="h-5 w-5 shrink-0" />
                   )}
-                  <p className="text-xs md:text-sm font-medium">{submitStatus.message}</p>
+                  <p className="font-medium">{submitStatus.message}</p>
                 </div>
               )}
             </form>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-6 animate-fade-in animation-delay-400">
-            <div className="glass rounded-3xl p-6 md:p-10 border border-primary/10">
-              <h3 className="text-lg md:text-xl font-bold mb-8 flex items-center gap-2">
-                <span className="w-8 h-[2px] bg-primary" />
-                Contact Information
-              </h3>
-              <div className="space-y-4">
-                {CONTACT_INFO.map((item, i) => (
-                  <a
-                    key={i}
-                    href={item.href}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-surface/30 hover:bg-surface/50 border border-transparent hover:border-primary/20 transition-all group"
-                  >
-                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors flex-shrink-0">
-                      <item.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <div className="overflow-hidden">
-                      <div className="text-xs text-muted-foreground font-medium mb-0.5">
-                        {item.label}
-                      </div>
-                      <div className="text-sm md:text-base font-semibold text-foreground truncate">{item.value}</div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>

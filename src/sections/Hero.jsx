@@ -13,43 +13,53 @@ import { SKILLS } from "../constants/data";
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-background">
       {/* Bg */}
       <div className="absolute inset-0 bg-transparent">
         <div
-          className="absolute inset-0 opacity-[0.12] pointer-events-none"
+          className="absolute inset-0 bg-cover bg-center opacity-25"
+          style={{ backgroundImage: "url('/hero-bg.jpg')" }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/50" />
+        <div
+          className="absolute inset-0 opacity-[0.08] pointer-events-none"
           aria-hidden="true"
         >
           <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-primary)_18%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-primary)_18%,transparent)_1px,transparent_1px)] bg-[size:72px_72px]" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background" />
       </div>
 
       {/* Content */}
       <div className="container mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 md:gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-6 md:space-y-8 text-center lg:text-left">
             <div className="animate-fade-in flex justify-center lg:justify-start">
-              <span className="inline-flex items-center gap-2 border border-primary/25 bg-background/60 backdrop-blur-md px-4 py-2 rounded-full text-xs md:text-sm text-primary">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                Pradeep Solanki · Full-Stack Developer
+              <span className="inline-flex items-center gap-2 border border-primary/25 bg-surface/70 backdrop-blur-md px-4 py-2 rounded-full text-xs md:text-sm text-primary">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                </span>
+                Available for opportunities <span className="text-muted-foreground">·</span> Bengaluru, India
               </span>
             </div>
 
             {/* Headline */}
             <div className="space-y-5">
-              <p className="text-sm uppercase tracking-[0.22em] text-primary font-semibold animate-fade-in animation-delay-100">
-                MERN Stack · React · Node.js
+              <p className="text-xs md:text-sm uppercase tracking-[0.24em] text-primary font-semibold animate-fade-in animation-delay-100">
+                Full-stack developer <span className="text-muted-foreground">/</span> MERN stack
               </p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-bold leading-[1.04] tracking-tight animate-fade-in animation-delay-100">
-                I build digital
+                Turning ideas into
                 <br />
-                <span className="text-primary">products that work.</span>
+                <span className="text-primary">digital experiences.</span>
               </h1>
               <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 animate-fade-in animation-delay-200 leading-relaxed">
-                Full-stack developer focused on building fast, accessible, and
-                scalable web experiences that solve real business problems.
+                I’m Pradeep Solanki, a developer who builds thoughtful,
+                responsive web products—from polished interfaces to reliable
+                back-end experiences.
               </p>
             </div>
 
@@ -59,7 +69,7 @@ export const Hero = () => {
                 href="#contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-lg font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                Contact Me
+                Let’s work together
                 <ArrowRight className="w-5 h-5" />
               </a>
               <AnimatedBorderButton
@@ -69,14 +79,14 @@ export const Hero = () => {
                 className="w-full sm:w-auto"
               >
                 <Download className="w-5 h-5" />
-                Download CV
+                Download résumé
               </AnimatedBorderButton>
             </div>
 
             {/* Social Links */}
             <div className="flex items-center justify-center lg:justify-start gap-4 animate-fade-in animation-delay-400">
-              <span className="text-sm text-muted-foreground hidden sm:inline-block">
-                Follow me:{" "}
+              <span className="text-xs uppercase tracking-wider text-muted-foreground hidden sm:inline-block">
+                Find me on
               </span>
               {[
                 {
@@ -122,13 +132,13 @@ export const Hero = () => {
           <div className="relative animate-fade-in animation-delay-300 mt-8 lg:mt-0">
             {/* Profile Image */}
             <div className="relative w-[min(76vw,300px)] sm:w-[360px] md:w-[420px] aspect-square mx-auto">
-              <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_60px_rgba(32,178,166,0.18)]" />
-              <div className="absolute inset-3 rounded-full overflow-hidden border-4 border-background/80 bg-card">
+              <div className="absolute inset-0 rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_80px_rgba(32,178,166,0.22)]" />
+              <div className="absolute inset-3 overflow-hidden rounded-full border-4 border-background/80 bg-card">
                 <img
                   src="/profile-photo.png"
                   alt="Pradeep Solanki"
                   fetchPriority="high"
-                  className="w-full h-full object-cover object-top scale-[1.08]"
+                  className="h-full w-full object-cover object-top scale-[1.08]"
                 />
               </div>
 
@@ -150,7 +160,7 @@ export const Hero = () => {
                   5+
                 </div>
                 <div className="text-[10px] md:text-xs text-muted-foreground">
-                  Projects built
+                  Projects shipped
                 </div>
               </div>
             </div>
@@ -159,8 +169,8 @@ export const Hero = () => {
 
         {/* Skills Section */}
         <div className="mt-16 md:mt-20 animate-fade-in animation-delay-600">
-          <p className="text-sm text-muted-foreground mb-6 text-center">
-            Technologies I work with
+          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 text-center">
+            Tools I use to bring ideas to life
           </p>
           <div className="relative overflow-hidden">
             <div
@@ -177,7 +187,7 @@ export const Hero = () => {
                   key={idx}
                   className="flex-shrink-0 px-4 md:px-8 py-2 md:py-4"
                 >
-                  <span className="text-lg md:text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+                  <span className="text-base md:text-lg font-semibold text-muted-foreground/60 hover:text-primary transition-colors">
                     {skill}
                   </span>
                 </div>
